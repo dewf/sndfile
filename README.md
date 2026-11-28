@@ -17,21 +17,30 @@ Idiomatic D bindings and high-level RAII wrapper for [libsndfile](https://libsnd
 
 ## Adding to Your Dub Project
 
-In `dub.sdl`:
+Run:
+```bash
+dub add sndfile
+```
+
+Or add it manually in `dub.sdl`:
 ```sdl
-dependency "sndfile" path="path/to/dlang"
+dependency "sndfile" version="~>1.0.0"
 ```
 
 Or in `dub.json`:
 ```json
 "dependencies": {
-    "sndfile": { "path": "path/to/dlang" }
+    "sndfile": "~>1.0.0"
 }
 ```
 
 > **Platform notes:**
 > - **Windows (`x86_64`)**: Uses the bundled `lib/windows/x86_64/sndfile.lib` and automatically copies `sndfile.dll` next to your compiled executable.
-> - **Linux / macOS (`posix`)**: Links against the system-installed `libsndfile` (`-lsndfile`).
+> - **Linux / macOS (`posix`)**: Links against the system-installed `libsndfile` (`-lsndfile`). Make sure the development package is installed at build time:
+>   - Debian / Ubuntu: `sudo apt install libsndfile1-dev`
+>   - Fedora / RHEL: `sudo dnf install libsndfile-devel`
+>   - Arch Linux: `sudo pacman -S libsndfile`
+>   - macOS (Homebrew): `brew install libsndfile`
 
 ---
 
